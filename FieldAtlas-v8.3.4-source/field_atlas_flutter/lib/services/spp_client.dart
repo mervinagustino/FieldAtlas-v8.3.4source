@@ -244,3 +244,4 @@ class SppClient {
     await _telemetry.close();
   }
 }
+
