@@ -3319,3 +3319,4 @@ class _ScannerHomeState extends State<ScannerHome> {
     child: child,
   );
 }
+
