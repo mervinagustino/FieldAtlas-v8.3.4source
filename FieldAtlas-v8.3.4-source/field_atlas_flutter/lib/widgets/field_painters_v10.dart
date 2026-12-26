@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+
 import 'dart:collection';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -43,10 +44,7 @@ class VolumeVoxel {
   final double value; // Normalized 0.0 .. 1.0
   final FieldMetalProfile profile;
 
-  const VolumeVoxel({
-    required this.value,
-    required this.profile,
-  });
+  const VolumeVoxel({required this.value, required this.profile});
 }
 
 class AnomalyShapeCluster {
@@ -79,10 +77,11 @@ class FieldAtlasVolume10 {
   final double layerSpacingM;
   final List<VolumeVoxel> voxels; // z * 100 + y * 10 + x
 
-  FieldAtlasVolume10({
-    required this.voxels,
-    this.layerSpacingM = 0.25,
-  }) : assert(voxels.length == size * size * size, 'Volume must have 1000 voxels');
+  FieldAtlasVolume10({required this.voxels, this.layerSpacingM = 0.25})
+    : assert(
+        voxels.length == size * size * size,
+        'Volume must have 1000 voxels',
+      );
 
   int _index(int x, int y, int z) => z * size * size + y * size + x;
 
@@ -173,7 +172,8 @@ class FieldAtlasVolume10 {
           if (visited[startIdx]) continue;
 
           final seed = at(x, y, z);
-          if (seed.profile == FieldMetalProfile.none || seed.value < threshold) {
+          if (seed.profile == FieldMetalProfile.none ||
+              seed.value < threshold) {
             continue;
           }
           if (profileFilter != null && seed.profile != profileFilter) {
@@ -270,8 +270,7 @@ class FieldAtlasVolume10 {
 
           final v1 = math.exp(-dFerrous * dFerrous / 3.4);
           final v2 = math.exp(-dNonFerrous * dNonFerrous / 3.0);
-          final noise =
-              0.06 * math.sin(x * 0.7 + z * 0.4) * math.cos(y * 0.65);
+          final noise = 0.06 * math.sin(x * 0.7 + z * 0.4) * math.cos(y * 0.65);
           final val = (v1 + v2 + noise).clamp(0.0, 1.0);
 
           var profile = FieldMetalProfile.none;
@@ -434,7 +433,8 @@ class FieldAtlas3DVolumePainter extends CustomPainter {
         for (final y in [0.0, 9.0])
           for (final x in [0.0, 9.0]) project(x, y, z).$1,
     ];
-    void edge(int a, int b) => canvas.drawLine(corners[a], corners[b], framePaint);
+    void edge(int a, int b) =>
+        canvas.drawLine(corners[a], corners[b], framePaint);
     for (final base in [0, 4]) {
       edge(base + 0, base + 1);
       edge(base + 1, base + 3);
@@ -478,7 +478,11 @@ class FieldAtlas3DVolumePainter extends CustomPainter {
       final alpha = isActive ? 0.56 : 0.14;
       final baseColor = p.profile == FieldMetalProfile.none
           ? fieldAtlasHeatmapColor(p.val)
-          : Color.lerp(fieldAtlasHeatmapColor(p.val), p.profile.baseColor, 0.58)!;
+          : Color.lerp(
+              fieldAtlasHeatmapColor(p.val),
+              p.profile.baseColor,
+              0.58,
+            )!;
 
       final radius = (p.val * scale * 0.72).clamp(2.0, scale * 0.85);
       final paint = Paint()
@@ -665,3 +669,4 @@ class _FieldAtlasVolumeVisualizerState
     );
   }
 }
+
