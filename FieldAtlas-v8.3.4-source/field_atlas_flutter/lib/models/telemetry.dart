@@ -225,3 +225,4 @@ String _text(dynamic value, String fallback) =>
 
 String _validDisplayView(dynamic value) =>
     value == 'BAR' || value == 'GAUGE' || value == 'WAVE' ? value : 'WAVE';
+
