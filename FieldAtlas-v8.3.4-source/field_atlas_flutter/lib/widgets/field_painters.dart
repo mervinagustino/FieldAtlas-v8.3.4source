@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -1083,3 +1084,4 @@ class SurveyPainter extends CustomPainter {
       old.livePreviewHit != livePreviewHit ||
       old.livePreviewProfileColor != livePreviewProfileColor;
 }
+
